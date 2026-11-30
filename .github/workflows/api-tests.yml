@@ -1,0 +1,33 @@
+name: API Tests
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  api-tests:
+    name: Build and Run API Tests
+    runs-on: ubuntu-latest
+
+    env:
+      IDEACENTER_EMAIL: ${{ secrets.IDEACENTER_EMAIL }}
+      IDEACENTER_PASSWORD: ${{ secrets.IDEACENTER_PASSWORD }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Restore dependencies
+        run: dotnet restore IdeaCenter.API.Tests/IdeaCenter.API.Tests.csproj
+
+      - name: Build project
+        run: dotnet build IdeaCenter.API.Tests/IdeaCenter.API.Tests.csproj --configuration Release --no-restore
+
+      - name: Run NUnit API tests
+        run: dotnet test IdeaCenter.API.Tests/IdeaCenter.API.Tests.csproj --configuration Release --no-build --logger "console;verbosity=normal"
