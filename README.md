@@ -76,4 +76,4 @@ Make sure both environment variables are configured before running the tests.
 
 ## CI/CD
 
-GitHub Actions workflow will be configured to execute the automated API tests on pushes to the `main` branch.
+GitHub Actions is configured to automatically restore, build, and run the NUnit API tests on every push to the main branch. The workflow has been successfully executed.
